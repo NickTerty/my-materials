@@ -2,7 +2,7 @@
   "title": "高等微積分(一)",
   "subtitle": "Advanced Calculus(I) | Fall 2026 | 應數二",
   "status": "115-1",
-  "updated": "2026.11.1",
+  "updated": "2026.11.18",
   "base": "./src/materials/teaching/advanced_cal_I/",
   "files": [
     { "tag": "W2-1", "name": "Logics", "url": "Logics.pdf" },
@@ -10,9 +10,11 @@
     { "tag": "W4",   "name": "Section 1.4 & 1.5(not all)", "url": "9_30_AC.pdf" },
     { "tag": "W6",   "name": "Section 1.6", "url": "10_14.pdf" },
     { "tag": "W6",   "name": "Section 2.1", "url": "10_15.pdf" },
-    { "tag": "W8",   "name": "Section 2.3 ~ 2.5 Handout", "url": "Section_2.4_AdvCalc_Cauchy_limsup.pdf" },
-    { "tag": "W8",   "name": "Section 3.1 ~ 3.2 Handout", "url": "Section_3.1_3.2_AdvCalc_Limits_of_Functions.pdf" },
-    { "tag": "W8",   "name": "Section 3.3 ~ 3.4 Handout", "url": "Section_3.3_3.4_AdvCalc_Continuity.pdf" },
-    { "tag": "W8",   "name": "Section 2.4 ~ 3.3 Exercise", "url": "10_28.pdf" }
+    { "tag": "W8",   "name": "Section 2.3 ~ 2.5", "url": "Section_2.4_AdvCalc_Cauchy_limsup.pdf" },
+    { "tag": "W8",   "name": "Section 3.1 ~ 3.2", "url": "Section_3.1_3.2_AdvCalc_Limits_of_Functions.pdf" },
+    { "tag": "W8",   "name": "Section 3.3 ~ 3.4", "url": "Section_3.3_3.4_AdvCalc_Continuity.pdf" },
+    { "tag": "W8",   "name": "Week 8 Exercise", "url": "10_28.pdf" },
+    { "tag": "W11",   "name": "Section 4.1 ~ 4.2", "url": "" },
+    { "tag": "W11",   "name": "Week 11 Exercise", "url": "" }
   ]
 }
