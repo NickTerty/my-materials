@@ -2,7 +2,7 @@
   "title": "高等微積分(一)",
   "subtitle": "Advanced Calculus(I) | Fall 2026 | 應數二",
   "status": "115-1",
-  "updated": "2026.11.18",
+  "updated": "2026.11.22",
   "base": "./src/materials/teaching/advanced_cal_I/",
   "files": [
     { "tag": "W2-1", "name": "Logics", "url": "Logics.pdf" },
@@ -14,7 +14,7 @@
     { "tag": "W8",   "name": "Section 3.1 ~ 3.2", "url": "Section_3.1_3.2_AdvCalc_Limits_of_Functions.pdf" },
     { "tag": "W8",   "name": "Section 3.3 ~ 3.4", "url": "Section_3.3_3.4_AdvCalc_Continuity.pdf" },
     { "tag": "W8",   "name": "Week 8 Exercise", "url": "10_28.pdf" },
-    { "tag": "W11",   "name": "Section 4.1 ~ 4.2", "url": "" },
-    { "tag": "W11",   "name": "Week 11 Exercise", "url": "" }
+    { "tag": "W11",   "name": "Section 4.1 ~ 4.2", "url": "Week11/Section_4_1-4_2.pdf" },
+    { "tag": "W11",   "name": "Week 11 Exercise", "url": "Week11/11_18.pdf" }
   ]
 }

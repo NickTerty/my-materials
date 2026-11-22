@@ -2,7 +2,7 @@
   "title": "微積分(一)",
   "subtitle": "Calculus(I) | Fall 2026 | 應數一",
   "status": "115-1",
-  "updated": "2026.11.18",
+  "updated": "2026.11.22",
   "base": "./src/materials/teaching/calculus_I/",
   "files": [
     { "tag": "Link", "name": "Desmos", "url": "https://www.desmos.com/calculator?lang=zh-TW" },
@@ -20,9 +20,9 @@
     { "tag": "W9",   "name": "Midterm Review", "url": "Week9/midterm_review.pdf" },
     { "tag": "W9",   "name": "Week 9 補救教學", "url": "Week9/11_4.pdf" },
     { "tag": "W9",   "name": "2.7 第31題", "url": "Week9/2_7_31.pdf" },
-    { "tag": "W11",  "name": "Section 3.2", "url": "" },
-    { "tag": "W11",  "name": "Section 3.3~3.4", "url": "" },
-    { "tag": "W11",  "name": "Section 3.5~3.6", "url": "" },
-    { "tag": "W11",  "name": "Week 11 補救教學", "url": "" }
+    { "tag": "W11",  "name": "Section 3.2", "url": "Week11/ch3_2.pdf" },
+    { "tag": "W11",  "name": "Section 3.3~3.4", "url": "Week11/ch3_3-3_4.pdf" },
+    { "tag": "W11",  "name": "Section 3.5~3.6", "url": "Week11/ch3_5-3_6.pdf" },
+    { "tag": "W11",  "name": "Week 11 補救教學", "url": "Week11/11_18.pdf" }
   ]
 }
