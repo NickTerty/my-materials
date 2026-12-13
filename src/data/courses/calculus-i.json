@@ -29,7 +29,10 @@
     { "tag": "W12",  "name": "Week 12 補救教學", "url": "Week12/11_25.pdf" },
     { "tag": "W13",  "name": "Section 4.5~4.6", "url": "Week13/ch4.5-4.6.pdf" },
     { "tag": "W13",  "name": "Week 13 補救教學", "url": "Week13/12_2.pdf" },
-    { "tag": "W14",  "name": "Section 4.6 Exercise", "url": "Week13/Extra_Exercise4-6.pdf" },
-    { "tag": "W14",  "name": "Week 14 補救教學", "url": "" }
+    { "tag": "W14",  "name": "Section 4.6 Exercise", "url": "Week14/Extra_Exercise4-6.pdf" },
+    { "tag": "W14",  "name": "Week 14 補救教學", "url": "Week14/12_9.pdf" },
+    { "tag": "W14",  "name": "Section 4.6 Exercise Solution", "url": "Week14/Extra_Exercise4-6_solution.pdf" },
+    { "tag": "W15",  "name": "Section 5.1~5.2", "url": "Week15/ch5.1-5.2.pdf" },
+    { "tag": "W15",  "name": "Week 15 補救教學", "url": "" }
   ]
 }
