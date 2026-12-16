@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 輪胎的曲率地圖</title>
+<meta name="claude:search" content="互動式微分幾何教材：把 F1 輪胎看成環面（旋轉曲面），依 Gaussian curvature 的正負上色。胎面是橢圓點、靠輪圈一側是雙曲點、胎壁中線是拋物點。可旋轉 3D 輪胎、點選任一點看主曲率與切平面，並用 Gauss–Bonnet 驗證總曲率為零。深色主視覺，紅藍兩色標示曲率正負，對照 do Carmo 教科書。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--ink:light-dark(#15171c,#eceef2);--mut:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e2e4e8,#2a2e36);--soft:light-dark(#f3f4f6,#1a1d22);--red:#e10600;--pos:light-dark(#d10a00,#ff5a4f);--neg:light-dark(#0b5fd6,#5aa5ff);--k1:light-dark(#00823f,#34d27e);--k2:light-dark(#c25e00,#ffab2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titillium Web","Noto Sans TC",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:22px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+p{max-width:70ch}.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:4px}
+button,input{font:inherit}button{min-height:44px;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
+svg{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#15171c;color:#eef0f4;color-scheme:dark;--mut:#a3a9b5;--line:#2c3038;--pos:#ff5a4f;--neg:#5aa5ff;--k1:#34d27e;--k2:#ffab2e}
+.hero .lede{color:#cfd3da;font-size:17px}
+.course{color:var(--mut);margin:0 0 10px;font-size:15px}
+.stage{display:grid;gap:20px;margin-top:22px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.view{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2a303a,#15171c 75%)}
+#cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.vhint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#a3a9b5;pointer-events:none;max-width:60%}
+#spin{position:absolute;right:10px;bottom:10px;background:#e10600;color:#fff;border:0;padding:0 16px;font-weight:700}
+.scale{position:absolute;left:12px;top:12px;right:12px;display:grid;grid-template-columns:auto minmax(0,220px) auto;gap:8px;align-items:center;font-size:13px;color:#cfd3da;pointer-events:none}
+.scale i{height:10px;border-radius:5px;background:linear-gradient(90deg,#3b82f6,#f4f5f7,#e10600)}
+.panel{display:grid;gap:12px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{background:#252a33;color:#eef0f4;border:1px solid #3a404b;padding:0 12px;font-size:14px}
+.row button[aria-pressed=true]{background:#e10600;border-color:#e10600}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.sl output{font-family:"Titillium Web",sans-serif;font-weight:700;font-size:17px}
+.sl input{width:100%;height:32px;accent-color:#e10600}
+.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2c3038;border-radius:10px;overflow:hidden;margin:0}
+.ro div{background:#1c1f25;padding:8px 12px}
+.ro dt{font-size:13px;color:#a3a9b5}
+.ro dd{margin:0;font-family:"Titillium Web",sans-serif;font-weight:700;font-size:20px;line-height:1.2}
+.ro .a dd{color:var(--k1)}.ro .b dd{color:var(--k2)}.ro .big{grid-column:1/-1}
+#ptype{margin:0;padding:10px 12px;border-radius:10px;font-size:15px;color:#fff}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <p class="course">微分幾何 AI 實作（二）· 曲面 · 上次做賽車跑的線，這次做賽車的輪胎</p>
+  <h1>F1 輪胎的曲率地圖：胎面像球，靠輪圈那側像馬鞍</h1>
+  <p class="lede">輪胎的形狀就是一個環面（甜甜圈）。依 Gaussian curvature \(K=k_1k_2\) 上色：紅色 \(K>0\)，藍色 \(K<0\)，白色 \(K=0\)。點輪胎上任一點，看那裡的兩個主曲率和切平面。</p>
+  <div class="stage">
+   <div class="view">
+    <canvas id="cv" aria-label="依 Gaussian curvature 上色的 3D 輪胎，可點選曲面上的點"></canvas>
+    <div class="scale"><span>K &lt; 0 馬鞍</span><i></i><span>K &gt; 0 像球</span></div>
+    <div class="vhint">點輪胎選一點 · 拖動旋轉 · 滾輪縮放</div>
+    <button id="spin" type="button">停止旋轉</button>
+   </div>
+   <div class="panel">
+    <div class="row" id="pre">
+     <button type="button" data-p="front">F1 前胎</button>
+     <button type="button" data-p="rear">F1 後胎</button>
+     <button type="button" data-p="book">圓截面（課本的環面）</button>
+     <button type="button" data-p="fat">胖甜甜圈</button>
+    </div>
+    <div class="row" id="opt">
+     <button type="button" data-o="plane" aria-pressed="true">切平面</button>
+     <button type="button" data-o="rim" aria-pressed="false">輪圈</button>
+     <button type="button" data-o="look" aria-pressed="false">真實外觀</button>
+    </div>
+    <div class="sl"><label for="u"><span>選取點在截面上的角度 \(u\)</span><output id="ou"></output></label><input id="u" type="range" min="-180" max="180" step="1" value="-30"></div>
+    <div class="sl"><label for="a"><span>中心圓半徑 \(a\)</span><output id="oa"></output></label><input id="a" type="range" min="150" max="400" step="1" value="291"></div>
+    <div class="sl"><label for="r"><span>截面徑向半軸 \(r\)（胎壁高的一半）</span><output id="or"></output></label><input id="r" type="range" min="20" max="180" step="1" value="62"></div>
+    <div class="sl"><label for="w"><span>截面軸向半軸 \(w\)（胎寬的一半）</span><output id="ow"></output></label><input id="w" type="range" min="20" max="250" step="1" value="140"></div>
+    <dl class="ro">
+     <div class="a"><dt>k₁（沿截面方向）</dt><dd id="rk1"></dd></div>
+     <div class="b"><dt>k₂（沿圓周方向）</dt><dd id="rk2"></dd></div>
+     <div><dt>K = k₁k₂</dt><dd id="rK"></dd></div>
+     <div><dt>輪胎外徑 / 胎寬</dt><dd id="rdim"></dd></div>
+    </dl>
+    <p id="ptype" role="status"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;gap:28px;align-items:start}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.note{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--mut)}
+.steps{display:grid;gap:10px;margin:14px 0}
+.steps div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:baseline}
+.steps b{font-family:"Titillium Web",sans-serif;font-size:20px}
+</style>
+<section class="band" id="why">
+ <div class="wrap two">
+  <div>
+   <h2>正負號只看一件事：法向量朝外還是朝內</h2>
+   <p>環面是旋轉曲面，它的兩個主方向剛好是「沿著截面」和「沿著圓周」（do Carmo §3-2 習題 16）。所以 \(K\) 拆成兩個好懂的因子：</p>
+   <div class="steps">
+    <div><b style="color:var(--k1)">k₁</b><span>截面曲線的曲率。截面是凸的（圓或橢圓），所以 \(k_1\) 永遠是正的。</span></div>
+    <div><b style="color:var(--k2)">k₂</b><span>沿圓周的法曲率 \(=\dfrac{N_\rho}{\rho}\)，\(\rho\) 是到轉軸的距離，\(N_\rho\) 是法向量「離開轉軸」的分量。</span></div>
+   </div>
+   <p>因此 \(K=k_1k_2\) 的正負，完全由法向量是朝外（離開轉軸）還是朝內（朝向轉軸）決定。課本的圓截面環面寫成</p>
+   $$\mathbf x(u,v)=\big((a+r\cos u)\cos v,\ (a+r\cos u)\sin v,\ r\sin u\big),\qquad K=\frac{\cos u}{r\,(a+r\cos u)} .$$
+   <p>分母 \(r(a+r\cos u)\) 恆正（因為 \(a>r\)），所以 \(K\) 的正負就是 \(\cos u\) 的正負：外半圈 \(K>0\)，內半圈 \(K<0\)，\(u=\pm90^\circ\) 兩圈 \(K=0\)。</p>
+   <p class="note">真實輪胎比較寬，這裡讓截面變成橢圓：徑向半軸 \(r\)、軸向半軸 \(w\)。此時 \(K=\dfrac{r\,w^2\cos u}{(a+r\cos u)\,(r^2\sin^2u+w^2\cos^2u)^2}\)，正負號一樣只看 \(\cos u\)。當 \(w=r\) 時就回到課本的公式。</p>
+  </div>
+  <figure>
+   <svg id="sec" role="img" aria-label="輪胎截面，標出選取點的法向量與到轉軸的距離"></svg>
+   <figcaption>輪胎的截面（包含轉軸的平面）。截面外框依 \(K\) 的正負上色，箭頭是選取點的法向量。</figcaption>
+  </figure>
+ </div>
+</section>
+
+<style>
+#walk{background:var(--soft)}
+.gb{display:grid;gap:10px;margin-top:16px}
+.gbr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.gbr .tr{height:24px;background:var(--bg);border-radius:6px;overflow:hidden}
+.gbr i{display:block;height:100%;border-radius:6px}
+.gbr b{font-family:"Titillium Web",sans-serif;text-align:end;font-size:18px}
+.total{font-family:"Titillium Web",sans-serif;font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;margin:14px 0 4px}
+</style>
+<section class="band" id="walk">
+ <div class="wrap two">
+  <div>
+   <h2>沿截面走一圈：K 怎麼變</h2>
+   <svg id="chart" role="img" aria-label="Gaussian curvature 隨截面角度 u 的變化"></svg>
+   <p style="color:var(--mut);font-size:14px">橫軸是截面角度 \(u\)（0° 是胎面正中央，±180° 是貼著輪圈的地方），縱軸是 \(K\)（單位 m⁻²）。紅線是目前選取的點。</p>
+   <h3 style="margin-top:22px">切平面測試</h3>
+   <p>把一張紙（切平面）貼在選取點上。在紅色的橢圓點，附近整片輪胎都在紙的同一側；在藍色的雙曲點，不管範圍多小，輪胎都會穿過紙的兩側（do Carmo §3-3 命題 1）。把 \(u\) 從 0° 拉到 180°，看 3D 畫面裡的橘色切平面。</p>
+  </div>
+  <div>
+   <h2>延伸（第四章預告）：總曲率永遠是 0</h2>
+   <p>把整個輪胎的 \(K\) 加起來（數值積分 \(\iint K\,dA\)）：</p>
+   <div class="gb" id="gb"></div>
+   <p class="total" id="gbt"></p>
+   <p>正的部分剛好是 \(4\pi\)，負的部分剛好是 \(-4\pi\)。拉動 \(a\)、\(r\)、\(w\) 的滑桿，這兩個數字都不會變。這就是 Gauss–Bonnet 定理：\(\iint_S K\,dA = 2\pi\chi(S)\)，而環面的 Euler 示性數 \(\chi=0\)（do Carmo §4-5）。總曲率只和曲面的「洞數」有關，和胖瘦無關。</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.rows{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-family:"Titillium Web","Noto Sans TC",sans-serif;font-size:17px}
+@media(max-width:600px){.rows div{grid-template-columns:1fr;gap:4px}}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details p{margin:4px 0 14px}
+</style>
+<section class="band" id="book">
+ <div class="wrap two">
+  <div>
+   <h2>對照 do Carmo</h2>
+   <div class="rows">
+    <div><b>§2-2 例 6</b><span>環面的參數化。</span></div>
+    <div><b>§3-2 定義 6、7，p.148</b><span>\(K=k_1k_2\)；橢圓點、雙曲點、拋物點的分類。</span></div>
+    <div><b>§3-2 習題 16</b><span>環面的經線（截面圓）是曲率線，所以主方向就是「沿截面」和「沿圓周」。</span></div>
+    <div><b>§3-3 例 1，p.159</b><span>環面的 \(K=\dfrac{\cos u}{r(a+r\cos u)}\)，以及 \(K\) 的正負分區（圖 3-15）。</span></div>
+    <div><b>§3-3 命題 1，p.160</b><span>橢圓點附近曲面在切平面同一側；雙曲點附近兩側都有。</span></div>
+    <div><b>預告：§4-5</b><span>整體 Gauss–Bonnet 定理，環面的總曲率為 0。</span></div>
+   </div>
+  </div>
+  <div>
+   <h2>三個最常被問的問題</h2>
+   <details open><summary>為什麼胎面是紅的、靠輪圈那側是藍的？</summary><p>截面方向永遠往內彎（\(k_1>0\)）。沿圓周方向：胎面那側的法向量朝外，和截面彎向同一邊（\(k_2>0\)）；靠輪圈那側法向量朝向轉軸，彎向另一邊（\(k_2<0\)）。兩個同號像球，異號像馬鞍。</p></details>
+   <details><summary>白色那兩圈為什麼 \(K=0\)？</summary><p>那裡法向量剛好和轉軸平行，沒有「離開轉軸」的分量，所以 \(k_2=0\)，\(K=0\)。但 \(k_1\neq0\)，所以是拋物點（像圓柱），不是平面點。</p></details>
+   <details><summary>改變輪胎胖瘦，什麼會變、什麼不會變？</summary><p>每一點的 \(K\) 值會變，但正負的分界永遠在 \(u=\pm90^\circ\)，而且總曲率 \(\iint K\,dA\) 永遠是 0。</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer p{max-width:none;margin:0}
+</style>
+<footer class="band"><div class="wrap"><p>模型：輪胎視為截面為橢圓的旋轉曲面，真實輪胎的胎面比較平、靠輪圈處是開口的。F1 預設採 2026 年規格：18 吋輪圈（直徑約 457 mm），前胎外徑 705 mm、寬 280 mm，後胎外徑 710 mm、寬 375 mm。教科書：Manfredo P. do Carmo, <i>Differential Geometry of Curves and Surfaces</i>, 2nd ed., 2016。</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}
+
+const $=id=>document.getElementById(id);
+const DEG=Math.PI/180,RIM=228.6;
+const PRE={front:{a:RIM+61.95,r:61.95,w:140},rear:{a:RIM+63.2,r:63.2,w:187.5},book:{a:RIM+61.95,r:61.95,w:61.95},fat:{a:230,r:150,w:150}};
+const S={a:PRE.front.a,r:PRE.front.r,w:PRE.front.w,u:-30*DEG,v:Math.PI/2,spin:!matchMedia('(prefers-reduced-motion: reduce)').matches,yaw:0.9,el:0.42,zoom:1,plane:true,rim:false,look:false,pre:'front'};
+
+function geo(u){
+ const s=Math.sin(u),c=Math.cos(u),q=S.a+S.r*c,D2=S.r*S.r*s*s+S.w*S.w*c*c,D=Math.sqrt(D2);
+ const k1=S.r*S.w/(D2*D),k2=S.w*c/(q*D);
+ return {s,c,q,D,k1,k2,K:k1*k2};
+}
+// book coords -> world: tire axis along world y, z up
+const W=(x,y,z)=>[x,z,y];
+function surf(u,v){const g=geo(u),cv=Math.cos(v),sv=Math.sin(v);
+ return {p:W(g.q*cv,g.q*sv,S.w*g.s),n:W(S.w*g.c*cv/g.D,S.w*g.c*sv/g.D,S.r*g.s/g.D),eu:W(-S.r*g.s*cv/g.D,-S.r*g.s*sv/g.D,S.w*g.c/g.D),ev:W(-sv,cv,0),g}}
+function Kmax(){let m=0;for(let i=0;i<=360;i++)m=Math.max(m,Math.abs(geo(i*DEG-Math.PI).K));return m}
+
+/* ---------- 3D ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+let CW=0,CH=0,DPR=1,verts=[],camP=[0,0,0];
+const roC=new ResizeObserver(()=>{const b=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);CW=b.width;CH=b.height;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);draw3d()});
+roC.observe(cv);
+const LD=(()=>{const l=[-0.4,-0.7,0.6],n=Math.hypot(...l);return l.map(x=>x/n)})();
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s];
+function kcol(t){t=Math.sign(t)*Math.min(1,Math.abs(t))**0.7;const w=[244,245,247],p=[225,6,0],n=[59,130,246],e=t>0?p:n,k=Math.abs(t);return w.map((x,i)=>x+(e[i]-x)*k)}
+function draw3d(){
+ if(!CW)return;
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,CW,CH);
+ const ext=S.a+S.r,D=3.3*Math.max(ext,S.w*1.2)/S.zoom,F=0.78*Math.min(CW,CH*1.3);
+ const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),ce=Math.cos(S.el),se=Math.sin(S.el);
+ camP=[sy*(-D*ce),cy*(-D*ce),D*se];
+ const P=p=>{const xr=cy*p[0]-sy*p[1],yr=sy*p[0]+cy*p[1],qy=yr+D*ce,qz=p[2]-D*se,Z=qy*ce-qz*se;return [CW/2+F*xr/Z,CH*0.57-F*(qy*se+qz*ce)/Z,Z]};
+ const poly=(pts,fill,alpha)=>{cx.globalAlpha=alpha||1;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fillStyle=fill;cx.fill();if(!alpha){cx.strokeStyle=fill;cx.lineWidth=0.6;cx.stroke()}cx.globalAlpha=1};
+ // ground shadow
+ const gz=-ext-4,sh=[];for(let i=0;i<48;i++){const t=i/48*2*Math.PI;sh.push(P([ext*0.95*Math.cos(t),S.w*1.15*Math.sin(t),gz]))}
+ poly(sh,'rgba(0,0,0,.45)',1);
+ const NU=56,NV=84,km=Kmax(),G=[];
+ for(let i=0;i<=NU;i++){G.push([]);for(let j=0;j<=NV;j++){const u=-Math.PI+i/NU*2*Math.PI,v=j/NV*2*Math.PI;const s=surf(u,v);s.s=P(s.p);G[i].push(s)}}
+ verts=[];for(let i=0;i<NU;i++)for(let j=0;j<NV;j++)verts.push({u:-Math.PI+(i+.5)/NU*2*Math.PI,v:(j+.5)/NV*2*Math.PI,i,j});
+ const q=[];
+ for(let i=0;i<NU;i++){const um=-Math.PI+(i+.5)/NU*2*Math.PI,gm=geo(um),base=S.look?(Math.abs(Math.abs(um/DEG)-68)<5?[225,20,10]:Math.abs(um)<55*DEG?[44,45,49]:[30,31,34]):kcol(gm.K/km);
+  for(let j=0;j<NV;j++){const a=G[i][j],b=G[i+1][j],c=G[i+1][j+1],d=G[i][j+1];
+   const n=add(add(a.n,b.n),add(c.n,d.n)),nl=Math.hypot(...n),nn=n.map(x=>x/nl),ctr=a.p.map((x,k)=>(x+b.p[k]+c.p[k]+d.p[k])/4);
+   if(dot(nn,[camP[0]-ctr[0],camP[1]-ctr[1],camP[2]-ctr[2]])<0)continue;
+   const L=0.38+0.62*Math.max(0,dot(nn,LD));
+   q.push({s:[a.s,b.s,c.s,d.s],z:(a.s[2]+b.s[2]+c.s[2]+d.s[2])/4,c:`rgb(${base.map(x=>Math.round(x*L)).join(',')})`});
+  }}
+ if(S.rim){const rr=S.a-S.r-1,hw=S.w*0.82;for(let j=0;j<NV;j++){const v0=j/NV*2*Math.PI,v1=(j+1)/NV*2*Math.PI,vm=(v0+v1)/2;
+  const pts=[[rr*Math.cos(v0),-hw,rr*Math.sin(v0)],[rr*Math.cos(v1),-hw,rr*Math.sin(v1)],[rr*Math.cos(v1),hw,rr*Math.sin(v1)],[rr*Math.cos(v0),hw,rr*Math.sin(v0)]].map(P);
+  const nn=[-Math.cos(vm),0,-Math.sin(vm)],L=0.45+0.55*Math.abs(dot(nn,LD));q.push({s:pts,z:pts.reduce((t,p)=>t+p[2],0)/4,c:`rgb(${[175,180,190].map(x=>Math.round(x*L)).join(',')})`})}
+  for(const side of [-1,1]){const disc=[];for(let j=0;j<NV;j++){const v=j/NV*2*Math.PI;disc.push(P([rr*Math.cos(v),side*hw*0.6,rr*Math.sin(v)]))}q.push({s:disc,z:disc.reduce((t,p)=>t+p[2],0)/NV+(side<0?0:0),c:'rgb(90,95,105)'})}}
+ const pk=surf(S.u,S.v);
+ if(S.plane){const h=Math.max(S.r,S.w)*1.25,n=6;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x0=-h+2*h*i/n,x1=-h+2*h*(i+1)/n,y0=-h+2*h*j/n,y1=-h+2*h*(j+1)/n;
+  const pts=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(([x,y])=>P(add(add(pk.p,pk.eu,x),pk.ev,y)));q.push({s:pts,z:pts.reduce((t,p)=>t+p[2],0)/4,c:'#ffab2e',al:0.5})}}
+ q.sort((a,b)=>b.z-a.z).forEach(o=>poly(o.s,o.c,o.al));
+ // picked point frame
+ const L=Math.max(S.r,S.w)*1.05,o=P(pk.p);
+ const arrow=(dir,len,col,lab)=>{const b=P(add(pk.p,dir,len)),dx=b[0]-o[0],dy=b[1]-o[1],l=Math.hypot(dx,dy);if(l<4)return;const ux=dx/l,uy=dy/l,h=Math.min(11,l*.4),bx=b[0]-ux*h,by=b[1]-uy*h;
+  cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=3;cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(bx,by);cx.stroke();cx.beginPath();cx.moveTo(b[0],b[1]);cx.lineTo(bx-uy*h*.5,by+ux*h*.5);cx.lineTo(bx+uy*h*.5,by-ux*h*.5);cx.closePath();cx.fill();
+  cx.font='700 14px "Titillium Web","Noto Sans TC",sans-serif';cx.fillText(lab,b[0]+5*ux+4,b[1]+5*uy+4)};
+ arrow(pk.eu,L,'#34d27e','k₁ 方向');arrow(pk.ev,L,'#ffab2e','k₂ 方向');arrow(pk.n,L*0.9,'#ffffff','N');
+ cx.fillStyle='#fff';cx.strokeStyle='#15171c';cx.lineWidth=2;cx.beginPath();cx.arc(o[0],o[1],6,0,7);cx.fill();cx.stroke();
+ verts.forEach(t=>{const s=surf(t.u,t.v);t.s=P(s.p);t.vis=dot(s.n,[camP[0]-s.p[0],camP[1]-s.p[1],camP[2]-s.p[2]])>0});
+}
+
+/* ---------- cross-section ---------- */
+const sec=$('sec');
+const txt=(x,y,s,col,anc='start',sz=14)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${sz}" font-weight="700" font-family="Titillium Web,Noto Sans TC,sans-serif" style="fill:${col}">${s}</text>`;
+function arr(x1,y1,x2,y2,col,w=3,dash){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return '';const ux=dx/L,uy=dy/L,h=Math.min(12,L*.45),bx=x2-ux*h,by=y2-uy*h;
+ return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke:${col};stroke-width:${w}" ${dash?`stroke-dasharray="${dash}"`:''}/><path d="M${x2},${y2}L${bx-uy*h*.5},${by+ux*h*.5}L${bx+uy*h*.5},${by-ux*h*.5}Z" style="fill:${col}"/>`}
+function drawSec(){
+ const W0=sec.clientWidth||600,H=Math.round(Math.min(420,Math.max(300,W0*0.72)));sec.setAttribute('viewBox',`0 0 ${W0} ${H}`);sec.style.height=H+'px';
+ const ax=30,sc=Math.min((W0-ax-80)/(S.a+S.r),(H-90)/(2*S.w)),cy=H/2,cx0=ax+S.a*sc;
+ const X=u=>cx0+S.r*Math.cos(u)*sc,Y=u=>cy-S.w*Math.sin(u)*sc;
+ let s=`<line x1="${ax}" y1="12" x2="${ax}" y2="${H-12}" style="stroke:var(--mut);stroke-width:2" stroke-dasharray="8 6"/>`+txt(ax+6,24,'轉軸','var(--mut)','start',13);
+ s+=`<line x1="${ax}" y1="${cy}" x2="${cx0}" y2="${cy}" style="stroke:var(--line);stroke-width:1"/>`;
+ for(let i=0;i<180;i++){const u0=-Math.PI+i/180*2*Math.PI,u1=u0+2*Math.PI/180,c=Math.cos((u0+u1)/2);
+  s+=`<line x1="${X(u0)}" y1="${Y(u0)}" x2="${X(u1)}" y2="${Y(u1)}" style="stroke:${Math.abs(c)<0.03?'var(--mut)':c>0?'var(--pos)':'var(--neg)'};stroke-width:10;stroke-linecap:round"/>`}
+ const rimX=ax+(S.a-S.r)*sc;s+=`<rect x="${rimX-10}" y="${cy-S.w*0.82*sc}" width="10" height="${S.w*1.64*sc}" style="fill:var(--mut);opacity:.35"/>`+txt(rimX-14,cy+S.w*0.82*sc+16,'輪圈','var(--mut)','end',13);
+ s+=txt(X(0)+10,cy+5,'胎面','var(--pos)')+txt(X(Math.PI/2),Y(Math.PI/2)-14,'K = 0','var(--mut)','middle',13)+txt(X(-Math.PI/2),Y(-Math.PI/2)+24,'K = 0','var(--mut)','middle',13);
+ const g=geo(S.u),px=X(S.u),py=Y(S.u),nx=S.w*g.c/g.D,ny=S.r*g.s/g.D,L=70;
+ s+=`<line x1="${ax}" y1="${py}" x2="${px}" y2="${py}" style="stroke:var(--k2);stroke-width:1.5" stroke-dasharray="5 4"/>`+txt((ax+px)/2,py-8,'ρ = a + r cos u','var(--k2)','middle',13);
+ s+=arr(px,py,px+nx*L,py-ny*L,'var(--ink)',3)+txt(px+nx*L+(nx>=0?6:-6),py-ny*L-6,'N','var(--ink)',nx>=0?'start':'end');
+ if(Math.abs(nx)>0.03)s+=arr(px,py,px+nx*L,py,'var(--k2)',2,'4 3');
+ s+=`<circle cx="${px}" cy="${py}" r="7" style="fill:var(--bg);stroke:var(--ink);stroke-width:2.5"/>`;
+ const msg=Math.abs(g.c)<0.03?'N 平行轉軸 → k₂ = 0':g.c>0?'N 離開轉軸 → k₂ > 0':'N 朝向轉軸 → k₂ < 0';
+ s+=txt(W0-10,H-12,msg,g.c>0.03?'var(--pos)':g.c<-0.03?'var(--neg)':'var(--mut)','end',15);
+ sec.innerHTML=s;
+}
+
+/* ---------- chart ---------- */
+const ch=$('chart');
+function drawChart(){
+ const w=ch.clientWidth||600,h=250,pl=52,pr=12,pt=14,pb=34;ch.setAttribute('viewBox',`0 0 ${w} ${h}`);ch.style.height=h+'px';
+ const pts=[];for(let d=-180;d<=180;d+=2)pts.push([d,geo(d*DEG).K*1e6]);
+ const mx=Math.max(...pts.map(p=>p[1])),mn=Math.min(...pts.map(p=>p[1])),yh=mx*1.1,yl=mn*1.1;
+ const X=d=>pl+(w-pl-pr)*(d+180)/360,Y=k=>pt+(h-pt-pb)*(yh-k)/(yh-yl);
+ const step=(()=>{const r=(yh-yl)/4,p=10**Math.floor(Math.log10(r)),m=r/p;return (m<2?1:m<5?2:5)*p})();
+ let s='';
+ for(let y=Math.ceil(yl/step)*step;y<=yh;y+=step){s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(y)}" y2="${Y(y)}" style="stroke:var(--line);stroke-width:${Math.abs(y)<1e-9?2:1}"/><text x="${pl-6}" y="${Y(y)+4}" text-anchor="end" font-size="13" style="fill:var(--mut)">${+y.toPrecision(3)}</text>`}
+ for(let d=-180;d<=180;d+=90)s+=`<text x="${X(d)}" y="${h-pb+18}" text-anchor="middle" font-size="13" style="fill:var(--mut)">${d}°</text>`;
+ const area=(f,col)=>`<path d="M${X(-180)},${Y(0)}${pts.map(p=>`L${X(p[0])},${Y(f(p[1]))}`).join('')}L${X(180)},${Y(0)}Z" style="fill:${col};opacity:.25"/>`;
+ s+=area(k=>Math.max(0,k),'var(--pos)')+area(k=>Math.min(0,k),'var(--neg)');
+ s+=`<polyline points="${pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ')}" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>`;
+ s+=txt(X(0),Y(mx)-4<pt+12?pt+14:Y(mx)-6,'胎面','var(--pos)','middle',13)+txt(X(-150),Y(mn*0.6),'靠輪圈','var(--neg)','middle',13);
+ const ud=S.u/DEG;s+=`<line x1="${X(ud)}" x2="${X(ud)}" y1="${pt}" y2="${h-pb}" style="stroke:var(--red);stroke-width:2"/><circle cx="${X(ud)}" cy="${Y(geo(S.u).K*1e6)}" r="5" style="fill:var(--red)"/>`;
+ ch.innerHTML=s;
+}
+
+/* ---------- Gauss–Bonnet ---------- */
+function gauss(){
+ let pos=0,neg=0;const N=4000,h=2*Math.PI/N;
+ for(let i=0;i<N;i++){const u=-Math.PI+(i+.5)*h,g=geo(u),dA=g.q*g.D,f=g.K*dA*h*2*Math.PI;if(f>0)pos+=f;else neg+=f}
+ const rows=[['正的部分 K > 0',pos,'var(--pos)'],['負的部分 K < 0',neg,'var(--neg)']];
+ $('gb').innerHTML=rows.map(([l,v,c])=>`<div class="gbr"><span>${l}</span><div class="tr"><i style="width:${Math.min(100,Math.abs(v)/(4*Math.PI)*100).toFixed(1)}%;background:${c}"></i></div><b>${(v/Math.PI).toFixed(3)}π</b></div>`).join('');
+ const t=pos+neg;$('gbt').textContent=`總和 = ${Math.abs(t)<5e-4?'0.000':t.toFixed(3)}`;
+}
+
+/* ---------- UI ---------- */
+const fK=x=>{const a=Math.abs(x);return a<1e-9?'0':(a>=100?x.toFixed(0):a>=10?x.toFixed(1):x.toFixed(2))};
+function update(){
+ if(S.r>S.a-10){S.r=S.a-10;$('r').value=S.r}
+ const g=geo(S.u);
+ $('ou').textContent=Math.round(S.u/DEG)+'°';$('oa').textContent=S.a.toFixed(0)+' mm';$('or').textContent=S.r.toFixed(0)+' mm';$('ow').textContent=S.w.toFixed(0)+' mm';
+ $('rk1').textContent=fK(g.k1*1000)+' m⁻¹';$('rk2').textContent=fK(g.k2*1000)+' m⁻¹';$('rK').textContent=fK(g.K*1e6)+' m⁻²';
+ $('rdim').textContent=`${(2*(S.a+S.r)).toFixed(0)} / ${(2*S.w).toFixed(0)} mm`;
+ const pt=$('ptype');
+ if(Math.abs(g.c)<0.02){pt.style.background='#4a4f58';pt.textContent='拋物點（K = 0）：一個主曲率是 0，像圓柱。'}
+ else if(g.K>0){pt.style.background='#b30500';pt.textContent='橢圓點（K > 0）：兩個主曲率同號，像球；附近的輪胎都在切平面同一側。'}
+ else{pt.style.background='#1d4fb8';pt.textContent='雙曲點（K < 0）：兩個主曲率異號，像馬鞍；輪胎會穿過切平面。'}
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===S.pre)));
+ draw3d();drawSec();drawChart();gauss();
+}
+const sync=()=>{$('a').value=S.a;$('r').value=S.r;$('w').value=S.w;$('u').value=Math.round(S.u/DEG)};
+['a','r','w'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;S.pre='';update()}));
+$('u').addEventListener('input',e=>{S.u=+e.target.value*DEG;update()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S,PRE[b.dataset.p]);S.pre=b.dataset.p;sync();update()});
+$('opt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.o;S[k]=!S[k];b.setAttribute('aria-pressed',String(S[k]));draw3d()});
+const sp=$('spin');const setSpin=v=>{S.spin=v;sp.textContent=v?'停止旋轉':'自動旋轉'};setSpin(S.spin);
+sp.addEventListener('click',()=>setSpin(!S.spin));
+let drag=null,moved=0;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){setSpin(false);S.yaw-=dx*0.008;S.el=Math.max(-0.2,Math.min(1.4,S.el+dy*0.006));draw3d()}drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(drag&&moved<=4){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=900;
+ for(const t of verts){if(!t.vis)continue;const d=(t.s[0]-x)**2+(t.s[1]-y)**2;if(d<bd){bd=d;best=t}}
+ if(best){S.u=best.u;S.v=best.v;$('u').value=Math.round(S.u/DEG);update()}}drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(0.6,Math.min(2.2,S.zoom*Math.exp(-e.deltaY*0.001)));draw3d()},{passive:false});
+cv.addEventListener('dblclick',()=>{S.yaw=0.9;S.el=0.42;S.zoom=1;draw3d()});
+const roS=new ResizeObserver(()=>{drawSec();drawChart()});roS.observe(document.querySelector('#why .wrap'));roS.observe(document.querySelector('#walk .wrap'));
+let last=0;function tick(t){const dt=last?Math.min(0.05,(t-last)/1000):0;last=t;if(S.spin&&!drag){S.yaw+=0.25*dt;draw3d()}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+if(document.fonts)document.fonts.ready.then(update);
+update();
+}
+</script>
+</body>
+</html>
