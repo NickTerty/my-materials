@@ -2,7 +2,7 @@
   "title": "微積分(一)",
   "subtitle": "Calculus(I) | Fall 2026 | 應數一",
   "status": "115-1",
-  "updated": "2026.12.5",
+  "updated": "2026.12.16",
   "base": "./src/materials/teaching/calculus_I/",
   "files": [
     { "tag": "Link", "name": "Desmos", "url": "https://www.desmos.com/calculator?lang=zh-TW" },
@@ -33,6 +33,8 @@
     { "tag": "W14",  "name": "Week 14 補救教學", "url": "Week14/12_9.pdf" },
     { "tag": "W14",  "name": "Section 4.6 Exercise Solution", "url": "Week14/Extra_Exercise4-6_solution.pdf" },
     { "tag": "W15",  "name": "Section 5.1~5.2", "url": "Week15/ch5.1-5.2.pdf" },
-    { "tag": "W15",  "name": "Week 15 補救教學", "url": "Week15/12_14.pdf" }
+    { "tag": "W15",  "name": "Week 15 補救教學(12/14)", "url": "Week15/12_14.pdf" },
+    { "tag": "W15",  "name": "Section 5.3~5.4", "url": "Week15/ch5.3-5.4.pdf" },
+    { "tag": "W15",  "name": "Week 15 補救教學(12/16)", "url": "Week15/12_16.pdf" }
   ]
 }

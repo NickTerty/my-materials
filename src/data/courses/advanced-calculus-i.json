@@ -2,7 +2,7 @@
   "title": "高等微積分(一)",
   "subtitle": "Advanced Calculus(I) | Fall 2026 | 應數二",
   "status": "115-1",
-  "updated": "2026.11.22",
+  "updated": "2026.12.16",
   "base": "./src/materials/teaching/advanced_cal_I/",
   "files": [
     { "tag": "W2-1", "name": "Logics", "url": "Logics.pdf" },
@@ -16,7 +16,9 @@
     { "tag": "W8",   "name": "Week 8 Exercise", "url": "10_28.pdf" },
     { "tag": "W11",   "name": "Section 4.1 ~ 4.2", "url": "Week11/Section_4_1-4_2.pdf" },
     { "tag": "W11",   "name": "Week 11 Exercise", "url": "Week11/11_18.pdf" },
-    { "tag": "W13",   "name": "Section 4.3 ~ 4.4", "url": "" },
-    { "tag": "W13",   "name": "Week 13 Exercise", "url": "" }
+    { "tag": "W13",   "name": "Section 4.3 ~ 4.4", "url": "Week13/Section_4_3-4_4.pdf" },
+    { "tag": "W13",   "name": "Week 13 Exercise", "url": "" },
+    { "tag": "W15",   "name": "Section 4.5", "url": "Week15/Section_4.5.pdf" },
+    { "tag": "W15",   "name": "Week 15 Exercise", "url": "Week15/12_16.pdf" }
   ]
 }
