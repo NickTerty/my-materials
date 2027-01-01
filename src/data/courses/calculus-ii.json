@@ -1,0 +1,11 @@
+{
+    "title": "微積分(二)",
+    "subtitle": "Calculus(II) | Spring 2027 | 應數一",
+    "status": "115-2",
+    "updated": "2027.1.1",
+    "base": "./src/materials/teaching/calculus_II/",
+    "files":[
+        { "tag": "W0", "name": "Chapter 10", "url": "pre/ch10.pdf" },
+        { "tag": "W0", "name": "Chapter 10 Exercise", "url": "pre/Chapter_10_exercise.pdf" }
+    ]
+}
